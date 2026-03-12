@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMI Terminus - Survey Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ── Theme Variables ── */
+    :root {
+      --primary: oklch(0.705 0.199 45.767);
+      --accent: oklch(0.970 0.000 0.000);
+      --background: oklch(1.000 0.000 0.000);
+      --border: oklch(0.922 0.000 0.000);
+      --card: oklch(1.000 0.000 0.000);
+      --card-foreground: oklch(0.145 0.000 0.000);
+      --destructive: oklch(0.577 0.215 27.325);
+      --accent-foreground: oklch(0.205 0.000 0.000);
+      --foreground: oklch(0.145 0.000 0.000);
+      --input: oklch(0.922 0.000 0.000);
+      --muted: oklch(0.970 0.000 0.000);
+      --popover: oklch(1.000 0.000 0.000);
+      --popover-foreground: oklch(0.145 0.000 0.000);
+      --primary-foreground: oklch(0.985 0.000 0.000);
+      --ring: oklch(0.715 0.000 0.000);
+      --secondary: oklch(0.970 0.000 0.000);
+      --secondary-foreground: oklch(0.205 0.000 0.000);
+      --muted-foreground: oklch(0.556 0.000 0.000);
+      --chart-1: oklch(0.646 0.194 41.116);
+      --chart-2: oklch(0.600 0.104 184.704);
+      --chart-3: oklch(0.398 0.066 227.392);
+      --chart-4: oklch(0.837 0.164 84.429);
+      --chart-5: oklch(0.769 0.165 70.080);
+      --sidebar: oklch(0.293 0.000 0.000);
+      --sidebar-foreground: oklch(1.000 0.000 0.000);
+      --sidebar-primary: oklch(0.705 0.199 45.767);
+      --sidebar-primary-foreground: oklch(0.985 0.000 0.000);
+      --sidebar-accent: oklch(0.371 0.000 0.000);
+      --sidebar-accent-foreground: oklch(0.985 0.000 0.000);
+      --sidebar-border: oklch(0.371 0.000 0.000);
+      --sidebar-ring: oklch(0.715 0.000 0.000);
+      --font-sans: 'Poppins', sans-serif;
+      --radius-sm: 0.375rem;
+      --radius-xs: 0.125rem;
+      --radius-lg: 0.625rem;
+      --radius-xl: 0.875rem;
+      --radius-md: 0.5rem;
+      --radius-2xl: 1rem;
+      --radius-3xl: 1.5rem;
+      --radius-4xl: 2rem;
+    }
+
+    .dark {
+      --accent-foreground: oklch(0.985 0.000 0.000);
+      --background: oklch(0.145 0.000 0.000);
+      --border: oklch(1.000 0.000 0.000 / 0.1);
+      --card: oklch(0.205 0.000 0.000);
+      --accent: oklch(0.371 0.000 0.000);
+      --card-foreground: oklch(0.985 0.000 0.000);
+      --foreground: oklch(0.985 0.000 0.000);
+      --input: oklch(1.000 0.000 0.000 / 0.15);
+      --muted: oklch(0.269 0.000 0.000);
+      --popover: oklch(0.269 0.000 0.000);
+      --popover-foreground: oklch(0.985 0.000 0.000);
+      --primary-foreground: oklch(0.985 0.000 0.000);
+      --ring: oklch(0.556 0.000 0.000);
+      --secondary: oklch(0.269 0.000 0.000);
+      --secondary-foreground: oklch(0.985 0.000 0.000);
+      --muted-foreground: oklch(0.715 0.000 0.000);
+      --sidebar: oklch(0.205 0.000 0.000);
+      --sidebar-foreground: oklch(0.985 0.000 0.000);
+      --sidebar-primary: oklch(0.705 0.199 45.767);
+      --sidebar-primary-foreground: oklch(0.985 0.000 0.000);
+      --sidebar-accent: oklch(0.269 0.000 0.000);
+      --sidebar-accent-foreground: oklch(0.985 0.000 0.000);
+      --sidebar-border: oklch(0.371 0.000 0.000);
+      --sidebar-ring: oklch(0.439 0.000 0.000);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ── */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 280px;
+      background: var(--sidebar);
+      color: var(--sidebar-foreground);
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+      border-right: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-header {
+      padding: 0.5rem 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--sidebar-border);
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sidebar-primary);
+    }
+
+    .sidebar-sub {
+      font-size: 0.75rem;
+      color: var(--sidebar-foreground);
+      opacity: 0.6;
+      margin-top: 0.25rem;
+    }
+
+    .sidebar-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 0.75rem;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      color: var(--sidebar-foreground);
+      text-decoration: none;
+    }
+
+    .sidebar-nav-item:hover {
+      background: var(--sidebar-accent);
+      color: var(--sidebar-accent-foreground);
+    }
+
+    .sidebar-nav-item.active {
+      background: var(--sidebar-primary);
+      color: var(--sidebar-primary-foreground);
+    }
+
+    .sidebar-nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 1rem 0.75rem 0;
+      border-top: 1px solid var(--sidebar-border);
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 0;
+      font-size: 0.875rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--sidebar-foreground);
+      font-family: var(--font-sans);
+      width: 100%;
+    }
+
+    .theme-toggle:hover { opacity: 0.8; }
+
+    /* ── Main Content ── */
+    .main-content {
+      flex: 1;
+      margin-left: 280px;
+      padding: 2rem 2.5rem;
+      max-width: 1200px;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .page-description {
+      font-size: 0.875rem;
+      color: var(--muted-foreground);
+      margin-top: 0.25rem;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 1px 3px oklch(0 0 0 / 0.06);
+    }
+
+    .card-header {
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .card-description {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 0.125rem;
+    }
+
+    /* ── Stat Cards ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted-foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--foreground);
+      margin-top: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .stat-detail {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 0.25rem;
+    }
+
+    .stat-value.nps-negative { color: var(--destructive); }
+    .stat-value.nps-positive { color: oklch(0.6 0.18 145); }
+
+    /* ── Chart Sections ── */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-full {
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Bar Charts ── */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .bar-label {
+      width: 180px;
+      font-size: 0.8rem;
+      color: var(--foreground);
+      text-align: right;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 28px;
+      background: var(--muted);
+      border-radius: var(--radius-sm);
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-sm);
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      padding-left: 0.5rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .bar-fill span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary-foreground);
+      white-space: nowrap;
+    }
+
+    .bar-pct-outside {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--foreground);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .bar-count {
+      width: 32px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--foreground);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ── NPS Distribution ── */
+    .nps-bars {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 160px;
+      padding-top: 0.5rem;
+    }
+
+    .nps-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .nps-bar {
+      width: 100%;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      min-height: 2px;
+    }
+
+    .nps-bar-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+
+    .nps-bar-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--foreground);
+    }
+
+    .nps-legend {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .nps-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+    }
+
+    .nps-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ── Gauge ── */
+    .nps-gauge-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .nps-gauge {
+      position: relative;
+      width: 200px;
+      height: 110px;
+      overflow: hidden;
+    }
+
+    .nps-gauge svg {
+      width: 200px;
+      height: 110px;
+    }
+
+    .nps-gauge-value {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .nps-gauge-label {
+      font-size: 0.75rem;
+      color: var(--muted-foreground);
+      margin-top: 0.5rem;
+    }
+
+    .nps-breakdown {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .nps-segment {
+      text-align: center;
+    }
+
+    .nps-segment-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .nps-segment-label {
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+    }
+
+    /* ── Stacked Bar ── */
+    .stacked-bar-wrapper {
+      margin-bottom: 1rem;
+    }
+
+    .stacked-bar-title {
+      font-size: 0.8rem;
+      color: var(--foreground);
+      font-weight: 500;
+      margin-bottom: 0.375rem;
+    }
+
+    .stacked-bar {
+      display: flex;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .stacked-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: white;
+      transition: flex 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: default;
+      position: relative;
+    }
+
+    .stacked-segment:hover {
+      filter: brightness(1.1);
+    }
+
+    .stacked-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .stacked-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+    }
+
+    .stacked-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    /* ── Comments ── */
+    .comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .comment-card {
+      padding: 1rem;
+      background: var(--muted);
+      border-radius: var(--radius-lg);
+      border-left: 3px solid var(--primary);
+    }
+
+    .comment-text {
+      font-size: 0.85rem;
+      color: var(--foreground);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .comment-meta {
+      font-size: 0.7rem;
+      color: var(--muted-foreground);
+      margin-top: 0.5rem;
+    }
+
+    .comment-sentiment {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.65rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .sentiment-positive {
+      background: oklch(0.9 0.1 145);
+      color: oklch(0.3 0.1 145);
+    }
+
+    .sentiment-negative {
+      background: oklch(0.9 0.1 25);
+      color: oklch(0.4 0.15 25);
+    }
+
+    .sentiment-neutral {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    /* ── Badge ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem 0.625rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .badge-muted {
+      background: var(--muted);
+      color: var(--muted-foreground);
+    }
+
+    /* ── Tabs ── */
+    .tabs-list {
+      display: flex;
+      gap: 0.25rem;
+      background: var(--muted);
+      padding: 0.25rem;
+      border-radius: var(--radius-lg);
+      margin-bottom: 1.25rem;
+      width: fit-content;
+    }
+
+    .tab-trigger {
+      padding: 0.375rem 0.875rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--muted-foreground);
+      font-family: var(--font-sans);
+      transition: all 0.15s;
+    }
+
+    .tab-trigger:hover {
+      color: var(--foreground);
+    }
+
+    .tab-trigger.active {
+      background: var(--card);
+      color: var(--foreground);
+      box-shadow: 0 1px 2px oklch(0 0 0 / 0.05);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ── Separator ── */
+    .separator {
+      height: 1px;
+      background: var(--border);
+      margin: 1.5rem 0;
+    }
+
+    /* ── Mobile hamburger ── */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--sidebar);
+      z-index: 50;
+      align-items: center;
+      padding: 0 1rem;
+      border-bottom: 1px solid var(--sidebar-border);
+    }
+
+    .hamburger {
+      background: none;
+      border: none;
+      color: var(--sidebar-foreground);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .hamburger svg { width: 24px; height: 24px; }
+
+    .mobile-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sidebar-primary);
+      margin-left: 0.75rem;
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: oklch(0 0 0 / 0.5);
+      z-index: 39;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s;
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open { display: block; }
+      .mobile-header { display: flex; }
+      .main-content {
+        margin-left: 0;
+        padding: 72px 1rem 2rem;
+      }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .bar-label { width: 120px; font-size: 0.7rem; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .section-grid > *, .section-full, .stats-grid > * {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <span class="mobile-logo">PMI Terminus</span>
+  </div>
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">PMI Terminus</div>
+        <div class="sidebar-sub">Client Satisfaction Survey</div>
+      </div>
+
+      <a class="sidebar-nav-item active" data-section="overview" onclick="showSection('overview', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg>
+        Overview
+      </a>
+      <a class="sidebar-nav-item" data-section="satisfaction" onclick="showSection('satisfaction', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Satisfaction
+      </a>
+      <a class="sidebar-nav-item" data-section="association" onclick="showSection('association', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        Association
+      </a>
+      <a class="sidebar-nav-item" data-section="comments" onclick="showSection('comments', this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+        Comments
+      </a>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <svg id="themeIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="main-content">
+
+      <!-- ===== OVERVIEW ===== -->
+      <section id="section-overview" class="tab-content active">
+        <div class="page-header">
+          <h1 class="page-title">Survey Overview</h1>
+          <p class="page-description">PMI Terminus client satisfaction survey results &mdash; 23 responses collected March 2026</p>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Responses</div>
+            <div class="stat-value">23</div>
+            <div class="stat-detail">March 2 &ndash; 10, 2026</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">NPS Score</div>
+            <div class="stat-value nps-negative">&minus;9</div>
+            <div class="stat-detail">34.8% promoters &middot; 43.5% detractors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Met or Exceeded Expectations</div>
+            <div class="stat-value">57%</div>
+            <div class="stat-detail">13 of 23 respondents</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Comments Received</div>
+            <div class="stat-value">10</div>
+            <div class="stat-detail">43% response rate</div>
+          </div>
+        </div>
+
+        <!-- NPS Distribution + Gauge -->
+        <div class="section-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">NPS Score Distribution</div>
+              <div class="card-description">How likely are you to recommend PMI? (0&ndash;10)</div>
+            </div>
+            <div class="nps-bars" id="npsBars"></div>
+            <div class="nps-legend">
+              <div class="nps-legend-item"><div class="nps-legend-dot" style="background: var(--destructive)"></div>Detractors (0&ndash;6)</div>
+              <div class="nps-legend-item"><div class="nps-legend-dot" style="background: var(--chart-4)"></div>Passives (7&ndash;8)</div>
+              <div class="nps-legend-item"><div class="nps-legend-dot" style="background: oklch(0.6 0.18 145)"></div>Promoters (9&ndash;10)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Net Promoter Score</div>
+              <div class="card-description">% Promoters minus % Detractors</div>
+            </div>
+            <div class="nps-gauge-wrapper">
+              <div class="nps-gauge">
+                <svg viewBox="0 0 200 110">
+                  <!-- Background arc -->
+                  <path d="M 15 100 A 85 85 0 0 1 185 100" fill="none" stroke="var(--muted)" stroke-width="14" stroke-linecap="round"/>
+                  <!-- Colored segments -->
+                  <path d="M 15 100 A 85 85 0 0 1 58 30" fill="none" stroke="var(--destructive)" stroke-width="14" stroke-linecap="round" opacity="0.3"/>
+                  <path d="M 62 28 A 85 85 0 0 1 138 28" fill="none" stroke="var(--chart-4)" stroke-width="14" opacity="0.3"/>
+                  <path d="M 142 30 A 85 85 0 0 1 185 100" fill="none" stroke="oklch(0.6 0.18 145)" stroke-width="14" stroke-linecap="round" opacity="0.3"/>
+                  <!-- Needle position: NPS -9 maps to roughly 41% of arc from left -->
+                  <circle cx="83" cy="32" r="6" fill="var(--destructive)"/>
+                </svg>
+                <div class="nps-gauge-value nps-negative">&minus;9</div>
+              </div>
+              <div class="nps-gauge-label">Range: &minus;100 to +100</div>
+              <div class="nps-breakdown">
+                <div class="nps-segment">
+                  <div class="nps-segment-value" style="color: oklch(0.6 0.18 145)">8</div>
+                  <div class="nps-segment-label">Promoters</div>
+                </div>
+                <div class="nps-segment">
+                  <div class="nps-segment-value" style="color: var(--chart-4)">5</div>
+                  <div class="nps-segment-label">Passives</div>
+                </div>
+                <div class="nps-segment">
+                  <div class="nps-segment-value" style="color: var(--destructive)">10</div>
+                  <div class="nps-segment-label">Detractors</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expectations -->
+        <div class="section-full">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Expectations Met</div>
+              <div class="card-description">To what extent has PMI met your expectations?</div>
+            </div>
+            <div class="bar-chart" id="expectationsChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SATISFACTION ===== -->
+      <section id="section-satisfaction" class="tab-content">
+        <div class="page-header">
+          <h1 class="page-title">Satisfaction Breakdown</h1>
+          <p class="page-description">Detailed satisfaction ratings across key service dimensions</p>
+        </div>
+
+        <!-- Comparison stacked bars -->
+        <div class="section-full">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Satisfaction Comparison</div>
+              <div class="card-description">All satisfaction questions at a glance</div>
+            </div>
+            <div id="comparisonChart"></div>
+            <div class="stacked-legend" id="stackedLegend"></div>
+          </div>
+        </div>
+
+        <div class="section-grid">
+          <!-- Pricing -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Pricing Satisfaction</div>
+              <div class="card-description">How satisfied are you with the pricing?</div>
+            </div>
+            <div class="bar-chart" id="pricingChart"></div>
+          </div>
+
+          <!-- Overall Value -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Overall Value</div>
+              <div class="card-description">How satisfied are you with the overall value?</div>
+            </div>
+            <div class="bar-chart" id="valueChart"></div>
+          </div>
+
+          <!-- Responsiveness -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Responsiveness</div>
+              <div class="card-description">How satisfied are you with responsiveness?</div>
+            </div>
+            <div class="bar-chart" id="responsivenessChart"></div>
+          </div>
+
+          <!-- Ease of Business -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Ease of Doing Business</div>
+              <div class="card-description">How satisfied are you with ease of business?</div>
+            </div>
+            <div class="bar-chart" id="easeChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ASSOCIATION ===== -->
+      <section id="section-association" class="tab-content">
+        <div class="page-header">
+          <h1 class="page-title">Association Properties</h1>
+          <p class="page-description">Satisfaction ratings specific to association property management</p>
+        </div>
+
+        <div class="section-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Financial Accuracy & Timeliness</div>
+              <div class="card-description">Satisfaction with financial accuracy for association properties</div>
+            </div>
+            <div class="bar-chart" id="assocFinancialChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Community Manager Relationship</div>
+              <div class="card-description">Satisfaction with community manager relationship</div>
+            </div>
+            <div class="bar-chart" id="assocManagerChart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COMMENTS ===== -->
+      <section id="section-comments" class="tab-content">
+        <div class="page-header">
+          <h1 class="page-title">Respondent Comments</h1>
+          <p class="page-description">10 of 23 respondents provided written feedback</p>
+        </div>
+
+        <!-- Tabs for filtering -->
+        <div class="tabs-list">
+          <button class="tab-trigger active" onclick="filterComments('all', this)">All (10)</button>
+          <button class="tab-trigger" onclick="filterComments('positive', this)">Positive</button>
+          <button class="tab-trigger" onclick="filterComments('negative', this)">Negative</button>
+          <button class="tab-trigger" onclick="filterComments('neutral', this)">Neutral</button>
+        </div>
+
+        <div class="comments-list" id="commentsList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ── Data ──
+    const npsScores = { 1:2, 2:2, 3:1, 4:1, 5:3, 6:1, 7:1, 8:4, 9:4, 10:4 };
+    const maxNps = Math.max(...Object.values(npsScores));
+
+    const expectations = [
+      { label: "Exceeded expectations", count: 3 },
+      { label: "Met expectations", count: 10 },
+      { label: "Somewhat met expectations", count: 4 },
+      { label: "Did not meet expectations", count: 2 },
+      { label: "Fell far below expectations", count: 4 },
+    ];
+
+    const satisfactionScale = [
+      "Extremely satisfied",
+      "Somewhat satisfied",
+      "Neither satisfied nor dissatisfied",
+      "Somewhat dissatisfied",
+      "Extremely dissatisfied"
+    ];
+
+    const satisfactionColors = [
+      "oklch(0.6 0.18 145)",
+      "oklch(0.72 0.14 145)",
+      "var(--chart-4)",
+      "oklch(0.65 0.15 30)",
+      "var(--destructive)"
+    ];
+
+    const pricing = [5, 6, 8, 3, 1];
+    const value = [8, 4, 6, 2, 3];
+    const responsiveness = [9, 5, 3, 3, 3];
+    const ease = [9, 6, 2, 5, 1];
+    const assocFinancial = [7, 9, 1, 4, 2];
+    const assocManager = [10, 4, 4, 3, 2];
+
+    const comments = [
+      { text: "Velma has been responsive, helpful, and wonderful to work with! Our community is extremely pleased with the service and care PMI, Velma, supports us with!", sentiment: "positive", nps: 10 },
+      { text: "It's achieving the goals through partnering with Sam and Mike.", sentiment: "positive", nps: 10 },
+      { text: "The company was oversold. Our manager required too much coaching and constant reminders to do the bare minimum.", sentiment: "negative", nps: 4 },
+      { text: "Poor communication and follow up. Not sure where we stand with violations, changing bylaws. Also, not sure if monthly drive-bys are occurring, have not seen any communication about annual dues increase, etc.", sentiment: "negative", nps: 2 },
+      { text: "Since new property manager assigned \u2014 our HOA has not received the type of services we expected with delayed responses and no follow up.", sentiment: "negative", nps: 2 },
+      { text: "Having clear timeframes on when to expect actions to be completed would improve our communications. When we request a status update, it would cut down on follow-up emails if PMI first acknowledged our request and then provided an expected date for completion.", sentiment: "neutral", nps: 5 },
+      { text: "Property manager needs to improve response times and actions.", sentiment: "negative", nps: 7 },
+      { text: "We started working with PMI on February 1; therefore, I think it's too early to give a quality assessment. These are my early reads, and I hope that, as time passes, I will provide very positive feedback.", sentiment: "neutral", nps: 6 },
+      { text: "Very disappointed with the product we are receiving compared to what we were told during the vetting process. Hopeful things will improve. PMI ignores processes already in place and expects the client to fit into their mold. This is problematic.", sentiment: "negative", nps: 3 },
+      { text: "Very poor personal response.", sentiment: "negative", nps: 1 },
+    ];
+
+    // ── Render NPS Bars ──
+    function renderNpsBars() {
+      const container = document.getElementById('npsBars');
+      container.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const count = npsScores[i] || 0;
+        const height = count > 0 ? (count / maxNps) * 120 : 4;
+        let color;
+        if (i <= 6) color = 'var(--destructive)';
+        else if (i <= 8) color = 'var(--chart-4)';
+        else color = 'oklch(0.6 0.18 145)';
+
+        const col = document.createElement('div');
+        col.className = 'nps-bar-col';
+        col.innerHTML = `
+          <span class="nps-bar-count">${count}</span>
+          <div class="nps-bar" style="height:${height}px;background:${color}"></div>
+          <span class="nps-bar-label">${i}</span>
+        `;
+        container.appendChild(col);
+      }
+    }
+
+    // ── Render Horizontal Bar Chart ──
+    function renderBarChart(containerId, data, total) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const maxCount = Math.max(...data.map(d => d.count));
+      container.innerHTML = data.map((d, i) => {
+        const pct = (d.count / total * 100).toFixed(0);
+        const width = (d.count / total * 100);
+        const colors = [
+          "oklch(0.6 0.18 145)",
+          "oklch(0.72 0.14 145)",
+          "var(--chart-4)",
+          "oklch(0.65 0.15 30)",
+          "var(--destructive)"
+        ];
+        const color = colors[i] || 'var(--chart-1)';
+        const showInside = width > 12;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">${d.label}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${width}%;background:${color}">
+                ${showInside ? `<span>${pct}%</span>` : ''}
+              </div>
+              ${!showInside ? `<span class="bar-pct-outside" style="left:calc(${width}% + 6px)">${pct}%</span>` : ''}
+            </div>
+            <div class="bar-count">${d.count}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ── Render Satisfaction Bar Chart ──
+    function renderSatisfactionChart(containerId, counts) {
+      const data = satisfactionScale.map((label, i) => ({ label, count: counts[i] }));
+      renderBarChart(containerId, data, 23);
+    }
+
+    // ── Render Stacked Comparison ──
+    function renderComparison() {
+      const container = document.getElementById('comparisonChart');
+      const datasets = [
+        { label: "Pricing", counts: pricing },
+        { label: "Overall Value", counts: value },
+        { label: "Responsiveness", counts: responsiveness },
+        { label: "Ease of Business", counts: ease },
+        { label: "Assoc. Financial", counts: assocFinancial },
+        { label: "Assoc. Manager", counts: assocManager },
+      ];
+
+      container.innerHTML = datasets.map(ds => {
+        const total = ds.counts.reduce((a, b) => a + b, 0);
+        const segments = ds.counts.map((count, i) => {
+          const pct = (count / total * 100);
+          if (count === 0) return '';
+          return `<div class="stacked-segment" style="flex:${pct};background:${satisfactionColors[i]}" title="${satisfactionScale[i]}: ${count} (${pct.toFixed(0)}%)">${pct > 8 ? count : ''}</div>`;
+        }).join('');
+        return `
+          <div class="stacked-bar-wrapper">
+            <div class="stacked-bar-title">${ds.label}</div>
+            <div class="stacked-bar">${segments}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Legend
+      document.getElementById('stackedLegend').innerHTML = satisfactionScale.map((label, i) => `
+        <div class="stacked-legend-item">
+          <div class="stacked-legend-dot" style="background:${satisfactionColors[i]}"></div>
+          ${label}
+        </div>
+      `).join('');
+    }
+
+    // ── Render Comments ──
+    function renderComments(filter) {
+      const container = document.getElementById('commentsList');
+      const filtered = filter === 'all' ? comments : comments.filter(c => c.sentiment === filter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--muted-foreground);font-size:0.85rem;">No comments in this category</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        const sentClass = c.sentiment === 'positive' ? 'sentiment-positive' : c.sentiment === 'negative' ? 'sentiment-negative' : 'sentiment-neutral';
+        const sentLabel = c.sentiment.charAt(0).toUpperCase() + c.sentiment.slice(1);
+        return `
+          <div class="comment-card animate-in">
+            <div class="comment-text">"${c.text}"</div>
+            <div class="comment-meta">
+              NPS Score: ${c.nps}
+              <span class="comment-sentiment ${sentClass}">${sentLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterComments(filter, el) {
+      document.querySelectorAll('.tabs-list .tab-trigger').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      renderComments(filter);
+    }
+
+    // ── Section Navigation ──
+    function showSection(name, el) {
+      document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+      document.querySelectorAll('.sidebar-nav-item').forEach(n => n.classList.remove('active'));
+      if (el) el.classList.add('active');
+      // Close mobile sidebar
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+
+    // ── Sidebar Mobile Toggle ──
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('sidebarOverlay').classList.toggle('open');
+    }
+
+    // ── Dark Mode ──
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('themeLabel').textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      document.getElementById('themeIcon').innerHTML = isDark
+        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>'
+        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeLabel').textContent = 'Light Mode';
+      document.getElementById('themeIcon').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>';
+    }
+
+    // ── Init ──
+    renderNpsBars();
+    renderBarChart('expectationsChart', expectations, 23);
+    renderSatisfactionChart('pricingChart', pricing);
+    renderSatisfactionChart('valueChart', value);
+    renderSatisfactionChart('responsivenessChart', responsiveness);
+    renderSatisfactionChart('easeChart', ease);
+    renderSatisfactionChart('assocFinancialChart', assocFinancial);
+    renderSatisfactionChart('assocManagerChart', assocManager);
+    renderComparison();
+    renderComments('all');
+  </script>
+</body>
+</html>
